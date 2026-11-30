@@ -1,4 +1,4 @@
-<script lang="ts">
+<script lang="ts" module>
     import { theme } from '$lib/theme.svelte';
     import { merge } from '$lib/utils/functions';
     import { TriangleAlert } from '@lucide/svelte';
@@ -6,12 +6,14 @@
     import type { ClassValue } from 'svelte/elements';
     import { slide } from 'svelte/transition';
 
-    interface Props {
+    export interface FormIssuesProps {
         issues?: RemoteFormIssue[];
         class?: ClassValue;
     }
+</script>
 
-    let { issues = [], class: clazz }: Props = $props();
+<script lang="ts">
+    let { issues = [], class: clazz }: FormIssuesProps = $props();
 </script>
 
 {#each issues as err, i (i)}

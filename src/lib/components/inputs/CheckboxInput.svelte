@@ -1,17 +1,29 @@
-<script lang="ts">
+<script lang="ts" module>
+    import type { Snippet } from 'svelte';
     import type { ClassValue } from 'svelte/elements';
     import { Checkbox } from '../basic';
     import type { InputProps } from './Input.svelte';
     import FormIssues from './issues/FormIssues.svelte';
 
-    interface Props extends InputProps<boolean> {
+    export type CheckboxInputProps = Omit<InputProps<boolean>, 'label'> & {
         class?: ClassValue;
-        label: string;
+        buttonClass?: ClassValue;
+        label: string | Snippet;
         description?: string;
         onclick?: () => void;
-    }
+    };
+</script>
 
-    let { class: clazz = '', label, description, onclick, disabled, field }: Props = $props();
+<script lang="ts">
+    let {
+        class: clazz = '',
+        buttonClass,
+        label,
+        description,
+        onclick,
+        disabled,
+        field
+    }: CheckboxInputProps = $props();
 
     const { set, issues, value } = $derived(field);
 
@@ -26,10 +38,14 @@
             (() => {
                 set(!checked);
             })}
-        class={['flex flex-row items-center gap-2', disabled && 'opacity-80']}
+        class={['flex flex-row items-center gap-2', disabled && 'opacity-80', buttonClass]}
     >
         <Checkbox {checked} />
-        {label}
+        {#if typeof label === 'function'}
+            {@render label()}
+        {:else}
+            {label}
+        {/if}
     </button>
     <input class="hidden" {...field.as('checkbox')} />
     {#if description}

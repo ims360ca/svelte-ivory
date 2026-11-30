@@ -1,4 +1,4 @@
-export { default as CheckboxInput } from './CheckboxInput.svelte';
+export { default as CheckboxInput, type CheckboxInputProps } from './CheckboxInput.svelte';
 export { default as ColorInput } from './ColorInput.svelte';
 export { default as DateInput } from './DateInput.svelte';
 export { default as EmailInput, type EmailInputProps } from './EmailInput.svelte';
@@ -8,6 +8,7 @@ export {
     type FullscreenDropzoneProps
 } from './FullscreenDropzone.svelte';
 export { default as Input, type InputProps } from './Input.svelte';
+export { default as FormIssues, type FormIssuesProps } from './issues/FormIssues.svelte';
 export { default as NumberInput } from './NumberInput.svelte';
 export {
     default as PasswordCreateInput,
