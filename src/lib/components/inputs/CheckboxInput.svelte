@@ -41,10 +41,10 @@
         class={['flex flex-row items-center gap-2', disabled && 'opacity-80', buttonClass]}
     >
         <Checkbox {checked} />
-        {#if typeof label === 'function'}
-            {@render label()}
-        {:else}
+        {#if typeof label === 'string'}
             {label}
+        {:else}
+            {@render label()}
         {/if}
     </button>
     <input class="hidden" {...field.as('checkbox')} />

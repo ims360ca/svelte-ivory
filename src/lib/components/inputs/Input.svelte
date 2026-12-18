@@ -3,12 +3,12 @@
     import { merge, pseudoRandomId } from '$lib/utils/functions';
     import type { RemoteFormField, RemoteFormFieldValue } from '@sveltejs/kit';
     import type { Snippet } from 'svelte';
-    import type { HTMLAttributes } from 'svelte/elements';
+    import type { HTMLInputAttributes } from 'svelte/elements';
     import { slide } from 'svelte/transition';
     import FormIssues from './issues/FormIssues.svelte';
 
     export interface InputProps<T extends RemoteFormFieldValue> extends Omit<
-        HTMLAttributes<HTMLInputElement>,
+        HTMLInputAttributes,
         'children'
     > {
         field: RemoteFormField<T>;
@@ -23,7 +23,7 @@
 
 <script lang="ts" generics="T extends RemoteFormFieldValue">
     interface Props<K extends RemoteFormFieldValue> extends InputProps<K> {
-        children: Snippet<[HTMLAttributes<HTMLInputElement>]>;
+        children: Snippet<[HTMLInputAttributes]>;
     }
 
     let {
